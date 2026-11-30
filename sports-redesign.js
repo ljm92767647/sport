@@ -35,7 +35,7 @@
     hero.innerHTML =
       '<p class="sn-eyebrow"><i></i><b></b><s></s></p>' +
       '<h1 class="sn-disp"><button type="button" class="sn-title-button"></button></h1><p class="sn-ko"></p><span class="sn-rule"></span>' +
-      '<div class="sn-cta"><button type="button" class="sn-btn">GET IN <em>→</em></button></div>';
+      '<div class="sn-cta"><button type="button" class="sn-btn">ENTER <em>→</em></button></div>';
     stage.append(hero);
 
     /* 시작 화면 — 하단 필름스트립 */

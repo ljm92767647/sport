@@ -35,10 +35,10 @@
 .sn-rx .sport-backdrop img{object-position:72% 30%!important}
 .sn-rx .sport-backdrop:before{content:"";position:absolute;inset:0;z-index:2;pointer-events:none;
   background:
-    linear-gradient(97deg,rgba(6,12,10,.93) 0%,rgba(6,12,10,.86) 24%,rgba(6,12,10,.58) 44%,rgba(6,12,10,.16) 70%,rgba(6,12,10,.04) 100%),
-    linear-gradient(0deg,rgba(6,12,10,.82) 0%,rgba(6,12,10,.2) 30%,rgba(6,12,10,0) 52%),
-    linear-gradient(180deg,rgba(6,12,10,.82) 0%,rgba(6,12,10,.34) 7%,rgba(6,12,10,0) 15%),
-    radial-gradient(130% 92% at 70% 42%,rgba(6,12,10,0) 48%,rgba(6,12,10,.42) 100%)}
+    linear-gradient(90deg,rgba(6,12,10,.56),rgba(6,12,10,.18) 22%,transparent 44%),
+    linear-gradient(0deg,rgba(6,12,10,.66),transparent 22%),
+    linear-gradient(180deg,rgba(6,12,10,.6),transparent 16%),
+    radial-gradient(ellipse at 54% 46%,transparent 48%,rgba(6,12,10,.3) 100%)}
 .sn-rx body.reading-mode .sport-backdrop{opacity:0!important;visibility:hidden}
 .sn-rx body.reading-mode .sn-hero,.sn-rx body.reading-mode .sn-strip{display:none!important}
 .sn-rx body.reading-mode .sport-stage{min-height:0!important;height:0!important;padding:0!important;margin:0!important}
@@ -46,7 +46,9 @@
 /* ───────── 시작 화면 ───────── */
 .sn-rx .sports-title{display:none!important}
 .sn-rx .glass-window{opacity:0!important;pointer-events:none!important}
-.sn-rx .sport-stage{display:block!important;position:relative}
+.sn-rx .sport-stage{display:block!important;position:relative;touch-action:auto}
+.sn-rx .sn-title-button{all:unset;cursor:pointer;font:inherit;color:inherit;letter-spacing:inherit;text-shadow:inherit}
+.sn-rx .sn-title-button:focus-visible{outline:2px solid var(--sn-acc);outline-offset:8px}
 .sn-rx .sn-hero{position:absolute;left:clamp(18px,5.8vw,84px);bottom:clamp(184px,24vh,228px);
   width:min(560px,70vw);z-index:6}
 .sn-rx .sn-eyebrow{display:flex;align-items:center;gap:12px;margin:0 0 22px;
@@ -55,7 +57,7 @@
 .sn-rx .sn-eyebrow s{text-decoration:none;color:rgba(255,255,255,.56)}
 .sn-rx .sn-disp{font-family:var(--sn-disp);font-weight:400;color:#fff;line-height:.92;
   letter-spacing:-.022em;font-size:clamp(52px,8.4vw,118px);margin:0;
-  text-shadow:0 2px 36px rgba(0,0,0,.45)}
+  text-shadow:0 2px 8px rgba(0,0,0,.5),0 2px 36px rgba(0,0,0,.35)}
 .sn-rx .sn-disp.is-long{font-size:clamp(40px,6.1vw,86px);line-height:.96}
 .sn-rx .sn-ko{font:400 15px/1 var(--sn-sans);letter-spacing:.42em;color:rgba(255,255,255,.68);margin:20px 0 0}
 .sn-rx .sn-rule{display:block;width:54px;height:2px;background:var(--sn-acc);margin:30px 0 20px}
@@ -71,7 +73,7 @@
 .sn-rx .sn-ghost:hover{color:#fff;border-color:var(--sn-acc)}
 
 .sn-rx .sn-strip{position:absolute;left:clamp(18px,5.8vw,84px);right:clamp(18px,3vw,40px);
-  bottom:clamp(20px,4.4vh,40px);z-index:6;display:flex;gap:10px;align-items:flex-end;pointer-events:none;
+  bottom:clamp(20px,4.4vh,40px);z-index:6;display:flex;gap:10px;align-items:flex-end;pointer-events:auto;touch-action:pan-x;overscroll-behavior-x:contain;
   overflow-x:auto;scrollbar-width:none;padding-bottom:2px}
 .sn-rx .sn-strip::-webkit-scrollbar{display:none}
 .sn-rx .sn-th{pointer-events:auto}
@@ -90,7 +92,7 @@
   display:flex;align-items:center;height:34px;
   font:600 11px/1 var(--sn-sans);letter-spacing:.2em;color:rgba(255,255,255,.6)}
 .sn-rx .sn-stripmeta u{text-decoration:none}
-.sn-rx .glass-arrow{position:absolute!important;bottom:calc(clamp(20px,4.4vh,40px) + 4px)!important;top:auto!important;
+.sn-rx .glass-arrow{display:none!important;position:absolute!important;bottom:calc(clamp(20px,4.4vh,40px) + 4px)!important;top:auto!important;
   width:34px!important;height:34px!important;border-radius:0!important;background:none!important;
   border:1px solid rgba(255,255,255,.28)!important;backdrop-filter:none!important;box-shadow:none!important;
   color:#fff!important;z-index:7}
@@ -156,8 +158,9 @@
   background:none!important;font:700 20px/1.3 var(--sn-sans)!important;color:var(--sn-ink)!important;
   letter-spacing:-.01em;list-style:none}
 .sn-rx body.reading-mode .panel>details>summary::-webkit-details-marker{display:none}
-.sn-rx body.reading-mode .panel>details>summary .rulebook-state{margin-left:auto;font:600 10.5px/1 var(--sn-sans);
-  letter-spacing:.18em;color:#8A968F}
+.sn-rx body.reading-mode .panel>details>summary :is(.rulebook-state,.fold-state){margin-left:auto;font:500 14px/1 var(--sn-sans)!important;
+  letter-spacing:0;color:#68786f;white-space:nowrap;flex-shrink:0}
+.sn-rx body.reading-mode .panel>details>summary :is(.rulebook-state,.fold-state):after{display:inline-block;width:18px;margin-left:8px;text-align:center;font:500 20px/1 var(--sn-sans)!important}
 .sn-rx body.reading-mode .rulebook-content{padding-top:22px}
 
 /* 핵심 카드 */
@@ -248,8 +251,15 @@
 @media (max-width:760px){
   .sn-rx .sport-backdrop:before{
     background:
-      linear-gradient(0deg,rgba(6,12,10,.95) 0%,rgba(6,12,10,.9) 26%,rgba(6,12,10,.66) 46%,rgba(6,12,10,.3) 68%,rgba(6,12,10,.56) 100%),
-      linear-gradient(180deg,rgba(6,12,10,.86) 0%,rgba(6,12,10,.42) 14%,rgba(6,12,10,0) 24%)}
+      linear-gradient(0deg,rgba(6,12,10,.7),rgba(6,12,10,.16) 17%,transparent 32%),
+      linear-gradient(180deg,rgba(6,12,10,.65),transparent 22%),
+      linear-gradient(90deg,rgba(6,12,10,.27),transparent 24%,transparent 80%,rgba(6,12,10,.22))}
+  .sn-rx .sport-backdrop img[data-background="tennis"]{object-position:24% 50%!important}
+  .sn-rx .sport-backdrop img[data-background="baseball"]{object-position:39% 50%!important}
+  .sn-rx .sport-backdrop img[data-background="golf"]{object-position:51% 55%!important}
+  .sn-rx .sport-backdrop img[data-background="bowling"]{object-position:48% 50%!important}
+  .sn-rx .sport-backdrop img[data-background="billiards"]{object-position:70% 50%!important}
+  .sn-rx .sport-backdrop img[data-background="table-tennis"]{object-position:48% 50%!important}
   .sn-rx .sn-hero{bottom:172px}
   .sn-rx body.reading-mode .sn-band{height:132px}
   .sn-rx .sn-bandin{bottom:14px}

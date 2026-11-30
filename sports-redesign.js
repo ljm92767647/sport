@@ -34,10 +34,8 @@
     hero.className = 'sn-hero';
     hero.innerHTML =
       '<p class="sn-eyebrow"><i></i><b></b><s></s></p>' +
-      '<h1 class="sn-disp"></h1><p class="sn-ko"></p><span class="sn-rule"></span>' +
-      '<p class="sn-lede"></p>' +
-      '<div class="sn-cta"><button type="button" class="sn-btn">GET IN <em>→</em></button>' +
-      '<button type="button" class="sn-ghost"></button></div>';
+      '<h1 class="sn-disp"><button type="button" class="sn-title-button"></button></h1><p class="sn-ko"></p><span class="sn-rule"></span>' +
+      '<div class="sn-cta"><button type="button" class="sn-btn">GET IN <em>→</em></button></div>';
     stage.append(hero);
 
     /* 시작 화면 — 하단 필름스트립 */
@@ -52,6 +50,45 @@
       b.addEventListener('click', () => tabs[+b.dataset.i]?.click()));
     hero.querySelector('.sn-btn').addEventListener('click', () =>
       document.querySelector('.glass-card.is-current')?.click());
+    hero.querySelector('.sn-title-button').addEventListener('click', () =>
+      document.querySelector('.glass-card.is-current')?.click());
+
+    // The filmstrip owns its gestures; the stage's card swipe must not steal them.
+    let drag = null, suppressClick = false;
+    strip.addEventListener('pointerdown', event => {
+      event.stopPropagation();
+      suppressClick = false;
+      if (event.pointerType === 'mouse' && event.button === 0)
+        drag = {id:event.pointerId, x:event.clientX, left:strip.scrollLeft};
+    });
+    strip.addEventListener('pointermove', event => {
+      event.stopPropagation();
+      if (!drag || drag.id !== event.pointerId) return;
+      if (Math.abs(event.clientX - drag.x) > 6) {
+        suppressClick = true;
+        strip.setPointerCapture(event.pointerId);
+        strip.scrollLeft = drag.left - (event.clientX - drag.x);
+      }
+    });
+    for (const type of ['pointerup','pointercancel']) strip.addEventListener(type, event => {
+      event.stopPropagation();
+      drag = null;
+      if (strip.hasPointerCapture(event.pointerId)) strip.releasePointerCapture(event.pointerId);
+    });
+    strip.addEventListener('click', event => {
+      if (suppressClick) { event.preventDefault(); event.stopImmediatePropagation(); suppressClick = false; }
+    }, true);
+    strip.addEventListener('wheel', event => event.stopPropagation(), {passive:true});
+    let selectedIndex = -1;
+    function centerSelected() {
+      const selected = strip.querySelector('.is-on');
+      if (!selected || drag) return;
+      strip.scrollTo({left:selected.offsetLeft - (strip.clientWidth - selected.offsetWidth) / 2, behavior:'smooth'});
+    }
+    strip.addEventListener('transitionend', event => {
+      if (event.propertyName === 'width' && event.target.classList.contains('is-on')) centerSelected();
+    });
+    addEventListener('resize', centerSelected);
 
     /* 종목 상세 — 사진 띠 */
     const band = document.createElement('div');
@@ -82,18 +119,17 @@
       hero.querySelector('.sn-eyebrow b').textContent = `0${i + 1} / 06`;
       hero.querySelector('.sn-eyebrow s').textContent = m[2];
       const disp = hero.querySelector('.sn-disp');
-      disp.textContent = m[0];
+      disp.querySelector('button').textContent = m[0];
+      disp.querySelector('button').setAttribute('aria-label', `${m[1]} 내용 보기`);
       disp.classList.toggle('is-long', m[0].length > 9);
       hero.querySelector('.sn-ko').textContent = m[1];
-      hero.querySelector('.sn-lede').innerHTML = m[3];
       strip.querySelector('.sn-stripmeta u').textContent = `0${i + 1} / 06`;
       strip.querySelectorAll('.sn-th').forEach((b, k) => b.classList.toggle('is-on', k === i));
+      strip.querySelectorAll('.sn-th').forEach((b, k) => b.setAttribute('aria-current', String(k === i)));
+      if (selectedIndex !== i) { selectedIndex = i; requestAnimationFrame(centerSelected); }
 
       const panel = document.getElementById(id);
       const fs = panel ? folds(panel) : [];
-      hero.querySelector('.sn-ghost').textContent = fs[1]
-        ? fs[1].querySelector(':scope>summary>span')?.textContent.trim() || '' : '';
-      hero.querySelector('.sn-ghost').hidden = !fs[1];
 
       band.querySelector('img').src = img(id);
       band.querySelector('h2').textContent = m[0];

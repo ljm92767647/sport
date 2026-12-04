@@ -170,6 +170,7 @@
     obs.observe(document.body, {attributes: true, attributeFilter: ['class']});
     addEventListener('hashchange', () => setTimeout(paint, 0));
     paint();
+    document.documentElement.classList.remove('sn-starting');
 
     /* 읽는 중인 섹션을 목차에 표시 */
     const spy = () => {

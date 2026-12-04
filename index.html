@@ -2,6 +2,14 @@
 <html lang="ko">
 <head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<style>html.sn-starting{background:#0c1512}html.sn-starting body{opacity:0}</style>
+<script>
+document.documentElement.classList.add('sn-starting');
+// If the redesign script fails to load, leave the available page visible.
+document.addEventListener('DOMContentLoaded', () => {
+  document.documentElement.classList.remove('sn-starting');
+}, {once: true});
+</script>
 <title>SPORTS NOTE</title>
 <meta name="description" content="테니스, 야구, 골프, 볼링, 당구, 탁구의 연습 노트와 관람용 스포츠 규칙집.">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23133829'/%3E%3Ccircle cx='16' cy='16' r='10' fill='%23d5f55b'/%3E%3Cpath d='M8 8 Q20 16 8 24 M24 8 Q12 16 24 24' fill='none' stroke='white' stroke-width='2'/%3E%3C/svg%3E">
@@ -17,7 +25,7 @@
 <link rel="stylesheet" href="routes.css">
 <link rel="stylesheet" href="grid-planner.css">
 <link rel="stylesheet" href="section-folds.css">
-<link rel="stylesheet" href="sports-ui.css?v=20261109c"><link rel="stylesheet" href="sports-redesign.css?v=courtside-20261130">
+<link rel="stylesheet" href="sports-ui.css?v=20261109c"><link rel="stylesheet" href="sports-redesign.css?v=courtside-20261204">
 </head>
 <body>
 <nav class="sportnav" aria-label="종목 선택"><div class="wrap tabs" role="tablist"><button id="tab-tennis" role="tab" aria-selected="true" aria-controls="tennis" tabindex="0" data-sport="tennis">테니스 <small>TENNIS</small></button><button id="tab-baseball" role="tab" aria-selected="false" aria-controls="baseball" tabindex="-1" data-sport="baseball">야구 <small>BASEBALL</small></button><button id="tab-golf" role="tab" aria-selected="false" aria-controls="golf" tabindex="-1" data-sport="golf">골프 <small>GOLF</small></button><button id="tab-bowling" role="tab" aria-selected="false" aria-controls="bowling" tabindex="-1" data-sport="bowling">볼링 <small>BOWLING</small></button><button id="tab-billiards" role="tab" aria-selected="false" aria-controls="billiards" tabindex="-1" data-sport="billiards">당구 <small>BILLIARDS</small></button><button id="tab-table-tennis" role="tab" aria-selected="false" aria-controls="table-tennis" tabindex="-1" data-sport="table-tennis">탁구 <small>TABLE TENNIS</small></button></div></nav>
@@ -197,4 +205,4 @@ restoreHash();window.addEventListener('hashchange',restoreHash);
 <script src="golf-notes.js?v=20261119b"></script>
 <script src="section-folds.js?v=20261021"></script>
 <script src="sports-ui.js?v=20261109d"></script>
-<script defer src="sports-redesign.js?v=courtside-20261130-enter"></script></body></html>
+<script defer src="sports-redesign.js?v=courtside-20261204"></script></body></html>

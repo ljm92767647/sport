@@ -32,6 +32,7 @@
 .sn-rx body.reading-mode .sportnav{background:var(--sn-ink)!important}
 
 /* ───────── 배경 스크림 ───────── */
+.sn-rx body:not(.reading-mode){background:var(--sn-ink)}
 .sn-rx .sport-backdrop img{object-position:72% 30%!important}
 .sn-rx .sport-backdrop:before{content:"";position:absolute;inset:0;z-index:2;pointer-events:none;
   background:

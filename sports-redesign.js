@@ -99,7 +99,8 @@
     const returnChip = document.createElement('button');
     returnChip.type = 'button';
     returnChip.className = 'sn-chip sn-return';
-    returnChip.textContent = '선택창';
+    returnChip.textContent = '←';
+    returnChip.setAttribute('aria-label', '종목 선택 화면으로 돌아가기');
     returnChip.addEventListener('click', () => stage.querySelector('.stage-return').click());
 
     /* 종목 상세 — 왼쪽 목차 */

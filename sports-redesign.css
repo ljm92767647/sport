@@ -135,6 +135,9 @@
 .sn-rx .sn-chip{background:none;cursor:pointer;font:600 10.5px/1 var(--sn-sans);letter-spacing:.12em;
   color:rgba(255,255,255,.74);border:1px solid rgba(255,255,255,.3);padding:9px 14px;border-radius:999px}
 .sn-rx .sn-chip.is-on{background:var(--sn-acc);border-color:var(--sn-acc);color:#0C1512}
+.sn-rx .sn-chip.sn-return{min-width:44px;padding:5px 12px;background:#fff;border-color:#fff;
+  color:var(--sn-ink);font-size:20px;font-weight:700;letter-spacing:0}
+.sn-rx .sn-chip.sn-return:hover{background:#dce9e2;border-color:#dce9e2}
 
 .sn-rx body.reading-mode main.wrap{display:grid!important;grid-template-columns:216px minmax(0,1fr);
   gap:clamp(24px,4vw,48px);align-items:start;max-width:1280px!important;padding:34px clamp(18px,3vw,40px) 0!important}

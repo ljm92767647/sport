@@ -94,8 +94,13 @@
     const band = document.createElement('div');
     band.className = 'sn-band';
     band.innerHTML = '<img alt="" aria-hidden="true"><span class="sn-bscrim"></span>' +
-      '<div class="sn-bandin"><h2></h2><s></s><nav class="sn-chips"></nav></div>';
+      '<div class="sn-bandin"><h2></h2><s></s><nav class="sn-chips" aria-label="종목 설명 메뉴"></nav></div>';
     main.before(band);
+    const returnChip = document.createElement('button');
+    returnChip.type = 'button';
+    returnChip.className = 'sn-chip sn-return';
+    returnChip.textContent = '선택창';
+    returnChip.addEventListener('click', () => stage.querySelector('.stage-return').click());
 
     /* 종목 상세 — 왼쪽 목차 */
     const rail = document.createElement('aside');
@@ -135,7 +140,7 @@
       band.querySelector('h2').textContent = m[0];
       band.querySelector('s').textContent = m[1];
       const chips = band.querySelector('.sn-chips');
-      chips.textContent = '';
+      chips.replaceChildren(returnChip);
       const list = rail.querySelector('nav');
       list.textContent = '';
       fs.forEach((d, k) => {
@@ -180,7 +185,7 @@
       let at = 0;
       fs.forEach((d, k) => { if (d.getBoundingClientRect().top <= 160) at = k; });
       rail.querySelectorAll('.sn-rl').forEach((a, k) => a.classList.toggle('is-on', k === at));
-      band.querySelectorAll('.sn-chip').forEach((c, k) => c.classList.toggle('is-on', k === at));
+      band.querySelectorAll('.sn-chip:not(.sn-return)').forEach((c, k) => c.classList.toggle('is-on', k === at));
     };
     addEventListener('scroll', () => requestAnimationFrame(spy), {passive: true});
     return true;

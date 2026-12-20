@@ -120,12 +120,12 @@
 /* ───────── 종목 상세 ───────── */
 .sn-rx .sn-band,.sn-rx .sn-rail{display:none}
 .sn-rx body.reading-mode{background:var(--sn-paper)}
-.sn-rx body.reading-mode .sn-band{display:block;position:relative;height:168px;overflow:hidden;background:#0a110e}
+.sn-rx body.reading-mode .sn-band{display:flex;align-items:flex-end;position:relative;min-height:168px;overflow:hidden;background:#0a110e}
 .sn-rx .sn-band img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 38%}
 .sn-rx .sn-bscrim{position:absolute;inset:0;
   background:linear-gradient(92deg,rgba(6,12,10,.95) 0%,rgba(6,12,10,.72) 42%,rgba(6,12,10,.56) 72%,rgba(6,12,10,.74) 100%),
              linear-gradient(0deg,rgba(6,12,10,.5),rgba(6,12,10,0) 70%)}
-.sn-rx .sn-bandin{position:absolute;left:clamp(18px,3vw,40px);right:clamp(18px,3vw,40px);bottom:22px;
+.sn-rx .sn-bandin{position:relative;width:100%;padding:18px clamp(18px,3vw,40px) 22px;
   display:flex;align-items:flex-end;gap:16px;z-index:3;flex-wrap:wrap}
 .sn-rx .sn-bandin h2{font-family:var(--sn-disp);font-weight:400;font-size:clamp(30px,3.6vw,46px);
   color:#fff;line-height:.98;letter-spacing:-.018em;margin:0}
@@ -228,8 +228,8 @@
   .sn-rx .sn-stripmeta{display:none}
   .sn-rx .glass-arrow{display:none!important}
 
-  .sn-rx body.reading-mode .sn-band{height:104px}
-  .sn-rx .sn-bandin{bottom:12px;gap:10px}
+  .sn-rx body.reading-mode .sn-band{min-height:132px;align-items:flex-start}
+  .sn-rx .sn-bandin{padding-top:14px;padding-bottom:14px;gap:10px}
   .sn-rx .sn-chips{margin-left:0;width:100%;padding-bottom:0}
   .sn-rx body.reading-mode main.wrap{grid-template-columns:minmax(0,1fr)!important;padding:18px 18px 0!important}
   .sn-rx .sn-rail{display:none!important}
@@ -262,7 +262,5 @@
   .sn-rx .sport-backdrop img[data-background="billiards"]{object-position:70% 50%!important}
   .sn-rx .sport-backdrop img[data-background="table-tennis"]{object-position:48% 50%!important}
   .sn-rx .sn-hero{bottom:172px}
-  .sn-rx body.reading-mode .sn-band{height:132px}
-  .sn-rx .sn-bandin{bottom:14px}
   .sn-rx .sn-chips{margin-top:2px}
 }
